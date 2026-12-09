@@ -8,7 +8,7 @@ Supports optional **OnlyOffice DocumentServer** and **Draw.io** for in-browser e
 
 - Official docker-compose: `https://github.com/Sync-in/server/releases/latest`
 - Local reference: `sync-in-docker/` (downloaded compose stack)
-- Docker images: `syncin/server:2.6.0`, `onlyoffice/documentserver:9.3.1.2`, `jgraph/drawio:32.4.1`, `mariadb:11`
+- Docker images: `syncin/server:2.7.0`, `onlyoffice/documentserver:9.3.1.2`, `jgraph/drawio:32.4.1`, `mariadb:11`
 
 ## Chart architecture
 

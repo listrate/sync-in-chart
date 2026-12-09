@@ -7,7 +7,7 @@ fullnameOverride: ""
 syncin:
   image:
     repository: syncin/server
-    tag: "2.6.0"
+    tag: "2.7.0"
     pullPolicy: IfNotPresent
   # -- Number of replicas
   replicas: 1

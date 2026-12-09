@@ -22,7 +22,7 @@ tests:
           value: Recreate
       - equal:
           path: spec.template.spec.containers[0].image
-          value: syncin/server:2.6.0
+          value: syncin/server:2.7.0
       - equal:
           path: spec.template.spec.serviceAccountName
           value: RELEASE-NAME-sync-in

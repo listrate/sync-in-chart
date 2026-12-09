@@ -46,7 +46,7 @@ stay updatable.
 `renovate.json` constrains the risky dependencies:
 
 - `mariadb` → `11.x` only (upstream compose uses 11; 13.x is a rolling non-LTS release)
-- `onlyoffice/documentserver` → `>=9.3.1.2 <9.4.0` (upstream pins 9.3.1.2; 9.4.0.1 can break Firefox)
+- `onlyoffice/documentserver` → regex `/^9\.3\./` (upstream pins 9.3.1.2; 9.4.0.1 can break Firefox). A range such as `>=9.3.1.2 <9.4.0` is *invalid* for `versioning=docker` — Renovate rejects it, stops raising PRs for the whole repo, and files "Action Required: Fix Renovate Configuration".
 - `helm` (CI) → `3.x` (Helm 4 not validated against helm-unittest yet)
 
 ### When multiple Renovate PRs stack up:

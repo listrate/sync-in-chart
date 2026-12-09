@@ -163,7 +163,7 @@ external Draw.io server instead of the bundled Deployment, set
 
 | Parameter | Default | Description |
 |---|---|---|
-| `syncin.image.tag` | `2.6.0` | Sync-in server image tag |
+| `syncin.image.tag` | `2.7.0` | Sync-in server image tag |
 | `syncin.replicas` | `1` | Number of replicas |
 | `syncin.publicUrl` | `""` | Canonical public URL; derived from `route.hostnames[0]` when empty |
 | `syncin.readinessProbe.enabled` | `true` | Probe `/healthz/ready` |
@@ -258,6 +258,13 @@ HTTPRoute → nginx:alpine (reverse proxy)
 - **Probes**: MariaDB waits for InnoDB; sync-in probes `/healthz/ready` and `/healthz/live`
 
 ## Changelog
+
+### 5.0.0
+
+- **Breaking (image)**: Sync-in 2.6.0 → 2.7.0 (`appVersion: 2.7.0`). Includes the resumable chunked-upload API, "Keep both" conflict handling, folder sizes in sync workflows, and security fixes [GHSA-8rmv-4f4p-v9jg](https://github.com/Sync-in/server/security/advisories/GHSA-8rmv-4f4p-v9jg) (high: link permissions added to an existing share were not intersected with the caller's own permissions) and GHSA-wfx5-p4q9-x8pj (overwrite permission enforcement).
+- **No values change required**: `applications.files.maxUploadSize` is deprecated upstream in favour of `applications.files.transfers.{maxUploadSize,maxChunkSize}`; the old key and the old `SYNCIN_APPLICATIONS_FILES_MAXUPLOADSIZE` env var still work. The chart never set either, so nothing to migrate.
+- **Database**: schema migration `0008` is applied automatically on startup (and is now idempotent).
+- **Maintenance**: fixed the Renovate `allowedVersions` range for OnlyOffice, which was invalid under `versioning=docker` and had silently stopped Renovate from raising any PRs since 2026-10-17.
 
 ### 4.0.0
 
