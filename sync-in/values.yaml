@@ -272,7 +272,7 @@ drawio:
   enabled: false
   image:
     repository: jgraph/drawio
-    tag: "32.4.1"
+    tag: "32.8.3"
     pullPolicy: IfNotPresent
   # -- Resource requests/limits
   resources: {}
