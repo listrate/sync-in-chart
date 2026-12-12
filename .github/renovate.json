@@ -10,7 +10,9 @@
     {
       "customType": "regex",
       "description": "Sync-in server image (sync-in/values.yaml)",
-      "fileMatch": ["^sync-in/values\\.yaml$"],
+      "managerFilePatterns": [
+        "/^sync-in/values\\.yaml$/"
+      ],
       "matchStrings": [
         "repository: syncin/server\\s+tag: \"(?<currentValue>[\\d.]+)\""
       ],
@@ -21,7 +23,9 @@
     {
       "customType": "regex",
       "description": "MariaDB image (sync-in/values.yaml)",
-      "fileMatch": ["^sync-in/values\\.yaml$"],
+      "managerFilePatterns": [
+        "/^sync-in/values\\.yaml$/"
+      ],
       "matchStrings": [
         "repository: mariadb\\s+tag: \"(?<currentValue>\\d+)\""
       ],
@@ -32,7 +36,9 @@
     {
       "customType": "regex",
       "description": "OnlyOffice DocumentServer image (sync-in/values.yaml)",
-      "fileMatch": ["^sync-in/values\\.yaml$"],
+      "managerFilePatterns": [
+        "/^sync-in/values\\.yaml$/"
+      ],
       "matchStrings": [
         "repository: onlyoffice/documentserver\\s+tag: \"(?<currentValue>[\\d.]+)\""
       ],
@@ -43,7 +49,9 @@
     {
       "customType": "regex",
       "description": "Draw.io image (sync-in/values.yaml)",
-      "fileMatch": ["^sync-in/values\\.yaml$"],
+      "managerFilePatterns": [
+        "/^sync-in/values\\.yaml$/"
+      ],
       "matchStrings": [
         "repository: jgraph/drawio\\s+tag: \"(?<currentValue>[\\d.]+)\""
       ],
@@ -54,7 +62,9 @@
     {
       "customType": "regex",
       "description": "Busybox init container image (sync-in/values.yaml)",
-      "fileMatch": ["^sync-in/values\\.yaml$"],
+      "managerFilePatterns": [
+        "/^sync-in/values\\.yaml$/"
+      ],
       "matchStrings": [
         "repository: busybox\\s+tag: \"(?<currentValue>[\\d.]+)\""
       ],
