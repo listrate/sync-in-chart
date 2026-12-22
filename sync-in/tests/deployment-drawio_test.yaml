@@ -16,7 +16,7 @@ tests:
           value: 1
       - equal:
           path: spec.template.spec.containers[0].image
-          value: jgraph/drawio:32.4.1
+          value: jgraph/drawio:32.8.8
 
   - it: exposes port 8080
     set:

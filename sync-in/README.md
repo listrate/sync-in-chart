@@ -163,7 +163,7 @@ external Draw.io server instead of the bundled Deployment, set
 
 | Parameter | Default | Description |
 |---|---|---|
-| `syncin.image.tag` | `2.7.0` | Sync-in server image tag |
+| `syncin.image.tag` | `2.7.1` | Sync-in server image tag |
 | `syncin.replicas` | `1` | Number of replicas |
 | `syncin.publicUrl` | `""` | Canonical public URL; derived from `route.hostnames[0]` when empty |
 | `syncin.readinessProbe.enabled` | `true` | Probe `/healthz/ready` |
@@ -194,7 +194,7 @@ When using `auth.existingSecret`, set the corresponding `*SecretKey` fields inst
 | Parameter | Default | Description |
 |---|---|---|
 | `drawio.enabled` | `false` | Deploy the bundled Draw.io server |
-| `drawio.image.tag` | `32.4.1` | Draw.io image tag |
+| `drawio.image.tag` | `32.8.8` | Draw.io image tag |
 | `drawio.resources` | `{}` | Resource requests/limits |
 
 ### HTTPRoute (Gateway API)
@@ -254,10 +254,16 @@ HTTPRoute → nginx:alpine (reverse proxy)
 - **Database**: `mariadb:11` single-instance Deployment (matches official docker-compose)
 - **External access**: Gateway API HTTPRoute (not Ingress)
 - **OnlyOffice**: Disabled by default, uses `onlyoffice/documentserver:9.3.1.2`
-- **Draw.io**: Disabled by default, uses `jgraph/drawio:32.4.1`
+- **Draw.io**: Disabled by default, uses `jgraph/drawio:32.8.8`
 - **Probes**: MariaDB waits for InnoDB; sync-in probes `/healthz/ready` and `/healthz/live`
 
 ## Changelog
+
+### 6.0.0
+
+- **Breaking (image)**: Sync-in 2.7.0 → 2.7.1 (`appVersion: 2.7.1`). Adds Photopea image editing (disabled by default and not exposed by the chart), office editor themes, window manager improvements, and a security fix [GHSA-6vr9-373m-gqc8](https://github.com/Sync-in/server/security/advisories/GHSA-6vr9-373m-gqc8) for office-editor token validation. No values change is required.
+- **Draw.io**: bundled image 32.4.1 → 32.8.8, the last Tomcat-based image, with security fixes GHSA-4q7r-4c32-hxqp and GHSA-fjgc-8xgj-rvh4 plus CORS/link fixes. Draw.io remains disabled by default. The 33.x workerd rewrite is deliberately not included.
+- **Chart**: major bump from 5.0.0 follows the chart's server-image change policy.
 
 ### 5.0.0
 

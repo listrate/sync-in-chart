@@ -7,7 +7,7 @@ fullnameOverride: ""
 syncin:
   image:
     repository: syncin/server
-    tag: "2.7.0"
+    tag: "2.7.1"
     pullPolicy: IfNotPresent
   # -- Number of replicas
   replicas: 1
@@ -272,7 +272,7 @@ drawio:
   enabled: false
   image:
     repository: jgraph/drawio
-    tag: "32.4.1"
+    tag: "32.8.8"
     pullPolicy: IfNotPresent
   # -- Resource requests/limits
   resources: {}
